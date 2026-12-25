@@ -217,15 +217,9 @@ def draw():
         ellipse(x,y-2,11,12,color)
         ellipse(x-3,y-6,3,4,'#ffe7ac',155)
         rect(x-3,y-17,6,5,'#d5b96c')
-    # Floor shadows and tipped chair, clearly behind the foreground table.
+    # Floor shadows; chair is drawn in front of table legs below.
     ellipse(352, 858, 235, 35, '#533d2d', 55)
     ellipse(802, 901, 207, 30, '#533d2d', 50)
-    line([(899,801),(982,899),(1002,882),(920,786),(899,801)], 13, '#5b3529')
-    line([(922,828),(992,877)], 7, '#d09a63')
-    line([(943,810),(1005,855)], 7, '#d09a63')
-    poly([(864,798),(891,779),(931,822),(904,845)], '#764b35')
-    line([(872,794),(816,848)], 13, '#5b3529')
-    line([(904,841),(855,906)], 13, '#5b3529')
     # Table legs, cloth hangs off its left edge, trailing toward the culprit.
     poly([(684,690),(713,690),(724,918),(706,918)], '#573a2c')
     poly([(951,687),(973,685),(988,909),(970,909)], '#573a2c')
@@ -240,6 +234,22 @@ def draw():
     line([(645,679),(625,739),(610,783)], 3, '#c8b99a')
     line([(670,690),(911,696)], 4, '#c0323a')
     line([(590,720),(572,782)], 4, '#c0323a')
+    # Sideways chair: one seat, rectangular slatted back, four parallel legs.
+    # Each leg starts at a different seat corner, never at an arbitrary hub.
+    seat = [(858,820), (883,843), (905,819), (880,796)]
+    for x, y in seat:
+        line([(x,y), (x-66,y+12)], 14, '#5b3529')
+        line([(x-3,y-2), (x-64,y+9)], 5, '#c38a55')
+    # Backrest side rails run rightwards from the back edge of the seat.
+    line([(883,843), (983,861)], 13, '#5b3529')
+    line([(905,819), (1005,837)], 13, '#5b3529')
+    for dx in (35, 65, 100):
+        dy = dx*.18
+        line([(883+dx,843+dy), (905+dx,819+dy)], 11, '#885735')
+        line([(885+dx,840+dy), (902+dx,821+dy)], 4, '#d09a63')
+    poly(seat, '#5b3529')
+    poly([(862,819), (883,837), (899,819), (880,802)], '#bd8751')
+    line([(869,818), (884,830)], 3, '#dfad71')
     # Red wine and toppled glass: stem lies diagonal, bowl on its side.
     ellipse(957, 646, 57, 17, '#962e39')
     ellipse(974, 648, 23, 7, '#bc4750')
@@ -273,20 +283,20 @@ def draw():
     bone((848,611),(892,633),10)
     # A fallen drumstick joint on the empty platter.
     ellipse(636, 644, 13, 6, '#a25e33')
-    # Pudding, white icing and a real missing wedge with a scalloped bite edge.
-    ellipse(916, 561, 66, 18, '#cbbb93')
-    ellipse(916, 556, 63, 16, '#fff0cc')
-    poly([(861,549),(869,510),(890,489),(923,485),(947,497),(972,535),(974,550)], '#593629')
-    ellipse(917, 516, 49, 30, '#68402e')
-    poly([(868,515),(883,494),(910,485),(937,489),(956,506),(948,516),
-          (935,512),(929,531),(916,520),(904,525),(897,512),(883,521)], '#fff3d8')
-    poly([(931,510),(981,521),(983,553),(938,551),(925,542),(935,532),(925,523)], '#d4a565')
-    # Reveal crumb interior, rather than paint a hole the background color.
-    for x,y in [(945,521),(957,533),(943,543),(965,546),(936,534)]:
-        ellipse(x,y,3,2,'#704132')
-    poly([(902,489),(887,479),(889,471),(906,478),(915,471),(912,487)], '#2f6542')
-    ellipse(913, 486, 5, 5, '#b32f3b')
-    ellipse(922, 486, 5, 5, '#c94643')
+    # Compact pudding sits on the tabletop, clear of frame and carcass.
+    ellipse(934, 597, 54, 13, '#cbbb93')
+    ellipse(934, 593, 52, 12, '#fff0cc')
+    poly([(889,587),(896,555),(913,538),(940,535),(959,545),(980,576),(981,588)], '#593629')
+    ellipse(935, 560, 40, 25, '#68402e')
+    poly([(895,560),(907,542),(929,535),(951,539),(967,553),(960,561),
+          (950,557),(945,573),(934,564),(924,568),(918,557),(907,564)], '#fff3d8')
+    # Wide scalloped bite exposes golden crumb on the unobstructed right face.
+    poly([(946,555),(987,564),(989,590),(952,589),(941,581),(949,573),(941,565)], '#d4a565')
+    for x,y in [(957,564),(967,574),(956,583),(974,585),(949,575)]:
+        ellipse(x,y,2.5,2,'#704132')
+    poly([(923,538),(910,530),(912,523),(926,529),(933,523),(931,537)], '#2f6542')
+    ellipse(932, 536, 4, 4, '#b32f3b')
+    ellipse(939, 536, 4, 4, '#c94643')
     # Gravy boat overturned at the edge, stream connects table and pawprints.
     ellipse(635, 686, 56, 18, '#754128')
     ellipse(618, 686, 33, 9, '#aa7442')
